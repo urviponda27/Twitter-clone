@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= profile.DisplayName %> (@<%= profile.Username %>)</title>
+  <link rel="stylesheet" href="/css/own-profile.css" />
+</head>
+
+<body>
+  <main class="profile-page">
+
+    <header class="top-bar">
+      <a href="/home" class="back-btn">←</a>
+      <div>
+        <h2><%= profile.DisplayName %></h2>
+        <p><%= tweets?.length || 0 %> posts</p>
+      </div>
+    </header>
+
+    <section class="cover">
+      <img src="<%= profile.CoverPicture || '/uploads/default-banner.png' %>" alt="Cover Image" />
+    </section>
+
+    <section class="profile-info">
+      <div class="avatar-edit-row">
+        <img src="<%= profile.ProfilePicture || '/uploads/default-avatar.png' %>" class="avatar" alt="Profile Picture" />
+        <a href="/profile/edit" class="edit-btn">Edit profile</a>
+      </div>
+
+      <h1><%= profile.DisplayName %></h1>
+      <p class="username">@<%= profile.Username %></p>
+
+      <% if (profile.Bio) { %>
+        <p class="bio"><%= profile.Bio %></p>
+      <% } %>
+
+      <div class="meta">
+        <% if (profile.Location) { %>
+          <span>📍 <%= profile.Location %></span>
+        <% } %>
+
+        <% if (profile.Website) { %>
+          <a href="<%= profile.Website %>" target="_blank">🔗 <%= profile.Website %></a>
+        <% } %>
+
+        <span>
+          📅 Joined
+          <%= new Date(profile.JoinedDate).toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric"
+          }) %>
+        </span>
+      </div>
+
+      <div class="follow-stats">
+        <span><b>0</b> Following</span>
+        <span><b>0</b> Followers</span>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="active">Posts</button>
+      <button>Replies</button>
+      <button>Media</button>
+      <button>Likes</button>
+    </nav>
+
+    <% if (!tweets || tweets.length === 0) { %>
+      <section class="empty-posts">
+        <h2>Your posts will show here</h2>
+        <p>After you create tweets, they will appear on your profile.</p>
+      </section>
+    <% } %>
+
+    <% tweets?.forEach(function(tweet) { %>
+      <article class="profile-tweet-card">
+        <img src="<%= tweet.ProfilePicture || '/uploads/default-avatar.png' %>" class="tweet-avatar" alt="profile" />
+
+        <div class="tweet-body">
+          <div class="tweet-user-line">
+            <strong><%= tweet.DisplayName %></strong>
+            <span>@<%= tweet.Username %></span>
+            <span>·</span>
+            <span>
+              <%= new Date(tweet.CreatedAt).toLocaleString("en-US", {
+                month: "short",
+                day: "numeric",
+                hour: "numeric",
+                minute: "2-digit"
+              }) %>
+            </span>
+          </div>
+
+          <form action="/api/users/tweets/<%= tweet.TweetID %>/edit" method="POST" class="edit-tweet-form">
+            <textarea name="content" maxlength="280"><%= tweet.Content || '' %></textarea>
+            <button type="submit">Save edit</button>
+          </form>
+
+          <% if (tweet.MediaURL) { %>
+            <img src="<%= tweet.MediaURL %>" class="tweet-image" alt="tweet image" />
+          <% } %>
+
+          <div class="tweet-actions">
+            <span>💬 <%= tweet.CommentCount || 0 %></span>
+            <span>🔁 <%= tweet.RetweetCount || 0 %></span>
+            <span>♡ <%= tweet.LikeCount || 0 %></span>
+
+            <form action="/api/users/tweets/<%= tweet.TweetID %>/delete" method="POST" onsubmit="return confirm('Delete this tweet?')">
+              <button type="submit" class="delete-btn">Delete</button>
+            </form>
+          </div>
+        </div>
+      </article>
+    <% }) %>
+
+  </main>
+</body>
+</html>

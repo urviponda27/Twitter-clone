@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X Clone</title>
+    <link rel="stylesheet" href="/css/home.css" />
+  </head>
+
+  <body>
+    <main class="home-wrapper">
+      <section class="logo-section">
+        <img src="/images/twitter.png" alt="X Logo" class="x-logo" />
+      </section>
+
+      <section class="content-section">
+        <img src="/images/twitter.png" alt="X Logo" class="mobile-logo" />
+
+        <h1>Happening now</h1>
+        <h2>Join today.</h2>
+
+        <button
+          type="button"
+          class="primary-btn"
+          onclick="window.location.href = '/api/users/register/basic'"
+        >
+          Create account
+        </button>
+
+        <p class="terms-text">
+          By signing up, you agree to the
+          <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>,
+          including <a href="#">Cookie Use</a>.
+        </p>
+
+        <h3>Already have an account?</h3>
+
+        <button
+          type="button"
+          class="secondary-btn"
+          onclick="window.location.href = '/login'"
+        >
+          Sign in
+        </button>
+      </section>
+    </main>
+  </body>
+</html>

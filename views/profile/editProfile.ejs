@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Profile</title>
+  <link rel="stylesheet" href="/css/edit-profile.css" />
+</head>
+
+<body>
+  <main class="page">
+    <section class="card">
+      <header class="header">
+        <a href="/profile/me" class="back">←</a>
+        <h2>Edit Profile</h2>
+      </header>
+
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+
+      <% if (success) { %>
+        <p class="success"><%= success %></p>
+      <% } %>
+
+      <form action="/api/users/profile/edit" method="POST" enctype="multipart/form-data">
+        <div class="cover-preview">
+          <img
+            src="<%= profile.CoverPicture || '/uploads/default-banner.png' %>"
+            alt="Cover Image"
+          />
+        </div>
+
+       <label class="upload-btn cover-upload-btn">
+  Change cover photo
+  <input class="file-input" type="file" name="coverPicture" accept="image/*" />
+</label>
+
+        <div class="avatar-preview">
+          <img
+            src="<%= profile.ProfilePicture || '/uploads/default-avatar.png' %>"
+            alt="Profile Picture"
+          />
+        </div>
+<label class="upload-btn profile-upload-btn">
+  Change profile photo
+  <input class="file-input" type="file" name="profilePicture" accept="image/*" />
+</label>
+
+        <label>Full Name</label>
+        <input
+          type="text"
+          name="displayName"
+          value="<%= profile.DisplayName || '' %>"
+          maxlength="50"
+          required
+        />
+
+        <label>Username</label>
+        <input
+          type="text"
+          name="username"
+          value="<%= profile.Username || '' %>"
+          maxlength="15"
+          required
+        />
+
+        <label>Bio</label>
+        <textarea name="bio" maxlength="160"><%= profile.Bio || '' %></textarea>
+
+        <label>Location</label>
+        <input
+          type="text"
+          name="location"
+          value="<%= profile.Location || '' %>"
+          maxlength="100"
+        />
+
+        <label>Website</label>
+        <input
+          type="text"
+          name="website"
+          value="<%= profile.Website || '' %>"
+          placeholder="https://example.com"
+        />
+
+        <label>Phone Number</label>
+        <input
+          type="text"
+          name="phoneNumber"
+          value="<%= profile.PhoneNumber || '' %>"
+          placeholder="+919876543210"
+        />
+
+        <input
+          type="hidden"
+          name="timeZone"
+          id="timeZone"
+          value="<%= profile.TimeZone || 'UTC' %>"
+        />
+
+        <button type="submit">Save</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const timeZoneInput = document.getElementById("timeZone");
+
+    if (timeZoneInput) {
+      timeZoneInput.value =
+        Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+    }
+  </script>
+</body>
+</html>

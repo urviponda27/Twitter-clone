@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Simulation</title>
+    <link rel="stylesheet" href="/css/email-simulation.css" />
+  </head>
+
+  <body>
+    <main class="email-page">
+      <section class="email-card">
+        <div class="top-bar">
+          <button
+            class="back-btn"
+            onclick="window.location.href = '/api/users/register/basic'"
+          >
+            ←
+          </button>
+          <img src="/images/twitter.png" alt="X Logo" class="x-logo" />
+        </div>
+
+        <h1>Your Email Inbox <span>(Simulation)</span></h1>
+
+        <div class="message-box">
+          <div class="message-header">
+            <p class="from">From: X Clone</p>
+            <p class="to">To: <%= email %></p>
+          </div>
+
+          <h2>Registration Verification</h2>
+
+          <p class="body-text">
+            We received a request to verify your email address. Use the OTP
+            below to continue creating your account.
+          </p>
+
+          <div class="otp-box"><%= otp %></div>
+
+          <p class="timer-text">
+            OTP expires in <span id="timer"><%= expiresIn %></span> seconds
+          </p>
+
+          <form action="/api/users/register/verify-otp" method="GET">
+            <button class="verify-btn" id="enterOtpBtn" type="submit">
+              Enter OTP
+            </button>
+          </form>
+
+          <form
+            action="/api/users/register/resend-otp"
+            method="POST"
+            id="resendForm"
+          >
+            <form action="/api/users/register/resend-otp" method="POST">
+  <button class="resend-btn" id="resendBtn" type="submit" disabled hidden>
+    Didn’t receive email? Resend OTP
+  </button>
+</form>
+         
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/email-simulation.js"></script>
+  </body>
+</html>

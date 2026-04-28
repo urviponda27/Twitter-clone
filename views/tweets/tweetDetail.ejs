@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Tweet / X</title>
+  <link rel="stylesheet" href="/css/tweet-detail.css" />
+</head>
+
+<body>
+  <main class="tweet-page">
+    <section class="tweet-container">
+
+      <header class="top-bar">
+        <a href="/home" class="back-btn">←</a>
+        <h2>Post</h2>
+      </header>
+
+      <article class="main-tweet">
+        <div class="tweet-user">
+          <a href="/api/users/profile/<%= tweet.Username %>">
+            <img
+              src="<%= tweet.ProfilePicture || '/uploads/default-avatar.png' %>"
+              class="avatar"
+              alt="profile"
+            />
+          </a>
+
+          <div>
+            <strong><%= tweet.DisplayName %></strong>
+            <p>@<%= tweet.Username %></p>
+          </div>
+        </div>
+
+        <% if (tweet.Content) { %>
+          <p class="tweet-text"><%= tweet.Content %></p>
+        <% } %>
+
+        <% if (tweet.MediaURL) { %>
+          <img
+            src="<%= tweet.MediaURL %>"
+            class="tweet-image"
+            alt="tweet image"
+          />
+        <% } %>
+
+        <p class="tweet-time">
+          <%= new Date(tweet.CreatedAt).toLocaleString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit"
+          }) %>
+        </p>
+
+        <div class="tweet-stats">
+          <span><strong><%= tweet.CommentCount || 0 %></strong> Comments</span>
+          <span><strong><%= tweet.RetweetCount || 0 %></strong> Reposts</span>
+          <span><strong><%= tweet.LikeCount || 0 %></strong> Likes</span>
+        </div>
+
+        <div class="tweet-actions">
+          <span>💬</span>
+          <span>🔁</span>
+
+          <form
+            action="/api/users/tweets/<%= tweet.TweetID %>/like"
+            method="POST"
+            class="like-form"
+          >
+            <button type="submit" class="like-btn">♡</button>
+          </form>
+
+          <span>↗</span>
+        </div>
+      </article>
+
+      <form
+        action="/api/users/tweets/<%= tweet.TweetID %>/comments"
+        method="POST"
+        class="reply-box"
+      >
+        <img
+          src="<%= user?.ProfilePicture || '/uploads/default-avatar.png' %>"
+          class="avatar"
+          alt="profile"
+        />
+
+        <div class="reply-content">
+          <textarea
+            name="content"
+            maxlength="280"
+            placeholder="Post your reply"
+            required
+          ></textarea>
+
+          <button type="submit">Reply</button>
+        </div>
+      </form>
+
+      <section class="comments-section">
+        <% if (!comments || comments.length === 0) { %>
+          <div class="empty-comments">
+            <h3>No replies yet</h3>
+            <p>Be the first one to reply.</p>
+          </div>
+        <% } %>
+
+        <% comments?.forEach(function(comment) { %>
+          <article class="comment-card">
+            <a href="/api/users/profile/<%= comment.Username %>">
+              <img
+                src="<%= comment.ProfilePicture || '/uploads/default-avatar.png' %>"
+                class="avatar"
+                alt="profile"
+              />
+            </a>
+
+            <div class="comment-body">
+              <div class="comment-user-line">
+                <strong><%= comment.DisplayName %></strong>
+                <span>@<%= comment.Username %></span>
+                <span>·</span>
+                <span>
+                  <%= new Date(comment.CreatedAt).toLocaleString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    hour: "numeric",
+                    minute: "2-digit"
+                  }) %>
+                </span>
+              </div>
+
+              <p><%= comment.Content %></p>
+            </div>
+          </article>
+        <% }) %>
+      </section>
+
+    </section>
+  </main>
+</body>
+</html>
+

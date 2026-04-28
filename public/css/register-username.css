@@ -1,0 +1,167 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #e7e9ea;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  background: #000;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  width: 760px;
+  max-width: 100%;
+  min-height: 100vh;
+  padding: 0 32px 120px;
+}
+
+.top {
+  height: 82px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  width: 42px;
+  filter: invert(1);
+}
+
+h1 {
+  margin: 72px 0 22px;
+  font-size: 48px;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 0 0 44px;
+  color: #71767b;
+  font-size: 26px;
+  line-height: 1.35;
+}
+
+.input-box {
+  height: 76px;
+  border: 1px solid #536471;
+  border-radius: 5px;
+  position: relative;
+  padding: 10px 52px 8px 16px;
+}
+
+.input-box:focus-within {
+  border: 2px solid #1d9bf0;
+}
+
+.input-box label {
+  display: block;
+  color: #71767b;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.input-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #e7e9ea;
+  font-size: 25px;
+}
+
+.check {
+  display: none;
+  position: absolute;
+  right: 18px;
+  top: 38px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #00ba7c;
+  color: #000;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 34px;
+}
+
+.error {
+  color: #f4212e;
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.bottom {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  min-height: 92px;
+  border-top: 1px solid #2f3336;
+  background: #000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 32px;
+}
+
+.skip-btn,
+.next-btn {
+  height: 52px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skip-btn {
+  width: 170px;
+  background: transparent;
+  color: #e7e9ea;
+  border: 1px solid #536471;
+}
+
+.next-btn {
+  width: 120px;
+  border: none;
+  background: #eff3f4;
+  color: #0f1419;
+}
+
+.next-btn:disabled {
+  background: #787a7a;
+  color: #222;
+  cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+  .card {
+    width: 100%;
+    padding: 0 28px 120px;
+  }
+
+  h1 {
+    font-size: 40px;
+  }
+
+  .subtitle {
+    font-size: 22px;
+  }
+
+  .skip-btn {
+    width: 150px;
+  }
+
+  .next-btn {
+    width: 110px;
+  }
+}

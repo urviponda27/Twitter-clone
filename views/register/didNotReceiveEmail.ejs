@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Didn’t receive email?</title>
+    <link rel="stylesheet" href="/css/did-not-receive.css" />
+  </head>
+
+  <body>
+    <main class="resend-page">
+      <section class="resend-card">
+        <div class="top-bar">
+          <button
+            class="back-btn"
+            onclick="window.location.href = '/api/users/register/verify-otp'"
+          >
+            ←
+          </button>
+          <img src="/images/twitter.png" class="x-logo" alt="X Logo" />
+        </div>
+
+        <h1>Didn’t receive email?</h1>
+
+        <p class="sub-text">
+          We sent a verification code to
+          <span><%= email %></span>. Check your inbox or spam folder.
+        </p>
+
+        <div class="info-box">
+          <p>Make sure the email address is correct.</p>
+          <p>The OTP is valid for only 2 minutes.</p>
+          <p>You can request a new OTP after the timer ends.</p>
+        </div>
+
+        <form action="/api/users/register/resend-otp" method="POST">
+          <button type="submit" class="resend-btn">Resend OTP</button>
+        </form>
+
+        <button
+          class="change-btn"
+          onclick="window.location.href = '/api/users/register/basic'"
+        >
+          Use different email
+        </button>
+      </section>
+    </main>
+  </body>
+</html>

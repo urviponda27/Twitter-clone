@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home / X</title>
+
+  <link rel="stylesheet" href="/css/feed-home.css" />
+</head>
+
+<body>
+  <main class="x-layout">
+
+    <aside class="left-sidebar">
+      <div class="sidebar-inner">
+
+        <img src="/images/twitter.png" class="x-logo" alt="X" />
+
+        <nav class="nav-menu">
+          <a class="active" href="/home">⌂ <span>Home</span></a>
+          <a href="#">🔍 <span>Explore</span></a>
+          <a href="#">🔔 <span>Notifications</span></a>
+          <a href="#">✉ <span>Messages</span></a>
+          <a href="/profile/me">👤 <span>Profile</span></a>
+        </nav>
+
+        <button class="post-main-btn">Post</button>
+
+        <a href="/profile/me" class="logged-user">
+          <img
+            src="<%= user?.ProfilePicture || '/uploads/default-avatar.png' %>"
+            alt="profile"
+          />
+
+          <div>
+            <strong><%= user?.DisplayName || 'User' %></strong>
+            <p>@<%= user?.Username || 'username' %></p>
+          </div>
+        </a>
+
+      </div>
+    </aside>
+
+    <section class="feed-section">
+
+      <header class="feed-header">
+        <h2>Home</h2>
+
+        <div class="tabs">
+          <button class="active">For you</button>
+          <button>Following</button>
+        </div>
+      </header>
+
+      <form
+        class="tweet-composer"
+        action="/api/users/tweets"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <img
+          src="<%= user?.ProfilePicture || '/uploads/default-avatar.png' %>"
+          class="avatar"
+          alt="profile"
+        />
+
+        <div class="composer-content">
+
+          <textarea
+            name="content"
+            maxlength="280"
+            placeholder="What is happening?!"
+          ></textarea>
+
+          <div class="composer-bottom">
+
+            <label class="upload-label">
+              📷
+              <input
+                type="file"
+                name="tweetImage"
+                accept="image/*"
+              />
+            </label>
+
+            <button type="submit">Post</button>
+
+          </div>
+        </div>
+      </form>
+
+      <% if (!tweets || tweets.length === 0) { %>
+        <div class="empty-feed">
+          <h3>Welcome to your timeline</h3>
+          <p>When you post or follow people, tweets will appear here.</p>
+        </div>
+      <% } %>
+
+      <% tweets?.forEach(function(tweet) { %>
+
+        <article class="tweet-card">
+
+          <a href="/api/users/profile/<%= tweet.Username %>">
+            <img
+              src="<%= tweet.ProfilePicture || '/uploads/default-avatar.png' %>"
+              class="avatar"
+              alt="profile"
+            />
+          </a>
+
+          <div class="tweet-body">
+
+            <div class="tweet-user-line">
+
+              <a
+                href="/api/users/profile/<%= tweet.Username %>"
+                class="tweet-name"
+              >
+                <strong><%= tweet.DisplayName %></strong>
+              </a>
+
+              <span>@<%= tweet.Username %></span>
+
+              <span>·</span>
+
+              <span>
+                <%= new Date(tweet.CreatedAt).toLocaleString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  hour: "numeric",
+                  minute: "2-digit"
+                }) %>
+              </span>
+
+              <% if (user && tweet.UserID === user.UserID) { %>
+
+                <form
+                  action="/api/users/tweets/<%= tweet.TweetID %>/delete"
+                  method="POST"
+                  class="delete-form"
+                  onsubmit="return confirm('Delete this tweet?')"
+                >
+                  <button type="submit">Delete</button>
+                </form>
+
+              <% } %>
+
+            </div>
+
+            <a href="/tweet/<%= tweet.TweetID %>" class="tweet-link">
+
+              <% if (tweet.Content) { %>
+                <p class="tweet-text"><%= tweet.Content %></p>
+              <% } %>
+
+              <% if (tweet.MediaURL) { %>
+
+                <img
+                  src="<%= tweet.MediaURL %>"
+                  class="tweet-image"
+                  alt="tweet image"
+                />
+
+              <% } %>
+
+            </a>
+
+            <div class="tweet-actions">
+
+              <a
+                href="/tweet/<%= tweet.TweetID %>"
+                class="action-btn"
+              >
+                💬 <%= tweet.CommentCount || 0 %>
+              </a>
+
+              <button class="action-btn">
+                🔁 <%= tweet.RetweetCount || 0 %>
+              </button>
+
+              <form
+                action="/api/users/tweets/<%= tweet.TweetID %>/like"
+                method="POST"
+                class="like-form"
+              >
+                <button
+                  type="submit"
+                  class="action-btn like-btn"
+                >
+                  ♡ <%= tweet.LikeCount || 0 %>
+                </button>
+              </form>
+
+              <button class="action-btn">
+                ↗
+              </button>
+
+            </div>
+
+          </div>
+        </article>
+
+      <% }) %>
+
+    </section>
+
+    <aside class="right-sidebar">
+
+      <div class="search-box">
+        <input type="text" placeholder="Search" />
+      </div>
+
+      <div class="right-card">
+
+        <h3>What’s happening</h3>
+
+        <div class="trend">
+          <p>Trending in India</p>
+          <strong>#TwitterClone</strong>
+          <span>1,204 posts</span>
+        </div>
+
+        <div class="trend">
+          <p>Technology · Trending</p>
+          <strong>Node.js</strong>
+          <span>8,421 posts</span>
+        </div>
+
+      </div>
+
+      <div class="right-card">
+
+        <h3>Who to follow</h3>
+
+        <div class="follow-row">
+
+          <img
+            src="/uploads/default-avatar.png"
+            alt="profile"
+          />
+
+          <div>
+            <strong>Demo User</strong>
+            <p>@demouser</p>
+          </div>
+
+          <button>Follow</button>
+
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+</body>
+</html>

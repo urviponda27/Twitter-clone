@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pick a profile picture</title>
+    <link rel="stylesheet" href="/css/register-profile-picture.css" />
+  </head>
+
+  <body>
+    <main class="page">
+      <section class="card">
+        <header class="top">
+          <button
+            type="button"
+            class="back-btn"
+            onclick="window.location.href='/api/users/register/username'"
+          >
+            ←
+          </button>
+
+          <img src="/images/twitter-x.svg" class="logo" alt="X Logo" />
+        </header>
+
+        <form
+          action="/api/users/register/profile-picture"
+          method="POST"
+          enctype="multipart/form-data"
+        >
+          <h1>Pick a profile picture</h1>
+
+          <p class="subtitle">Have a favorite selfie? Upload it now.</p>
+
+          <% if (error) { %>
+            <p class="error"><%= error %></p>
+          <% } %>
+
+          <label class="upload-box" for="profilePicture">
+            <input
+              type="file"
+              name="profilePicture"
+              id="profilePicture"
+              accept="image/*"
+            />
+
+            <div class="upload-content" id="uploadContent">
+              <div class="camera-icon">📷</div>
+              <p>Upload</p>
+            </div>
+
+            <img id="previewImage" class="preview-image" alt="Preview" />
+          </label>
+
+          <div class="bottom">
+            <button
+              type="submit"
+              class="skip-btn"
+            >
+              Skip for now
+            </button>
+
+            <button type="submit" class="next-btn" id="nextBtn" disabled>
+              Next
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="/js/register-profile-picture.js"></script>
+  </body>
+</html>

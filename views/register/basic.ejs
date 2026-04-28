@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create your account</title>
+    <link rel="stylesheet" href="/css/register-basic.css" />
+  </head>
+
+  <body>
+    <div class="overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <button class="close-btn" onclick="window.location.href = '/'">
+            ×
+          </button>
+          <img src="/images/twitter.png" class="modal-logo" alt="X Logo" />
+        </div>
+
+        <form action="/api/users/register/send-otp" method="POST">
+        <h1>Create your account</h1>
+
+<% if (error) { %>
+  <p class="error-message"><%= error %></p>
+<% } %>
+          <div class="input-box active">
+            <label>Name</label>
+          <input
+  type="text"
+  name="displayName"
+  id="displayName"
+  maxlength="50"
+  value="<%= oldData?.displayName || '' %>"
+  required
+/>
+            <span id="nameCount">0 / 50</span>
+          </div>
+
+          <div class="input-box">
+            <label>Email</label>
+           <input
+  type="email"
+  name="email"
+  value="<%= oldData?.email || '' %>"
+  required
+/>
+          </div>
+
+          <div class="dob-section">
+            <h3>Date of birth</h3>
+            <p>
+              This will not be shown publicly. Confirm your own age, even if
+              this account is for a business, a pet, or something else.
+            </p>
+
+            <div class="dob-row">
+              <select name="month" id="month" required>
+                <option value="">Month</option>
+              </select>
+
+              <select name="day" id="day" required>
+                <option value="">Day</option>
+              </select>
+
+              <select name="year" id="year" required>
+                <option value="">Year</option>
+              </select>
+            </div>
+
+            <input type="hidden" name="dob" id="dob" value="<%= oldData?.dob || '' %>" />
+            <input type="hidden" name="timeZone" id="timeZone" />
+            </div>
+
+          <button type="submit" class="next-btn">Next</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="/js/register-basic.js"></script>
+  </body>
+</html>

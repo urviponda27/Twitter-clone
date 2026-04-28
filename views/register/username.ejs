@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choose Username</title>
+    <link rel="stylesheet" href="/css/register-username.css" />
+  </head>
+
+  <body>
+    <main class="page">
+      <section class="card">
+        <header class="top">
+          <img src="/images/twitter-x.svg" class="logo" alt="X Logo" />
+        </header>
+
+        <form action="/api/users/register/username" method="POST">
+          <h1>What should we call you?</h1>
+
+          <p class="subtitle">
+            Your @username is unique. You can always change it later.
+          </p>
+
+          <% if (error) { %>
+            <p class="error"><%= error %></p>
+          <% } %>
+
+          <div class="input-box">
+            <label for="username">Username</label>
+
+            <input
+              type="text"
+              name="username"
+              id="username"
+              autocomplete="off"
+            />
+
+            <span class="check" id="checkIcon">✔</span>
+          </div>
+
+          <div class="bottom">
+
+            <button type="submit" class="next-btn" id="nextBtn" disabled>
+              Next
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="/js/register-username.js"></script>
+  </body>
+</html>

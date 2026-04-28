@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enter OTP</title>
+    <link rel="stylesheet" href="/css/verify-otp.css" />
+  </head>
+
+  <body>
+    <main class="otp-page">
+      <section class="otp-card">
+        <div class="top-bar">
+          <button class="back-btn" onclick="window.location.href='/api/users/register/email-simulation'">
+            ←
+          </button>
+          <img src="/images/twitter.png" class="x-logo" alt="X Logo" />
+        </div>
+
+        <h1>We sent you a code</h1>
+
+        <p class="sub-text">
+          Enter the verification code sent to
+          <span><%= email %></span>
+        </p>
+
+        <% if (typeof error !== "undefined" && error) { %>
+          <p class="error-text"><%= error %></p>
+        <% } %>
+
+        <form action="/api/users/register/verify-otp" method="POST">
+          <div class="input-box">
+            <label>Verification code</label>
+            <input
+              type="text"
+              name="otp"
+              maxlength="6"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <button type="submit" class="next-btn">Next</button>
+        </form>
+
+        <a href="/api/users/register/did-not-receive-email" class="help-link">
+          Didn’t receive email?
+        </a>
+      </section>
+    </main>
+  </body>
+</html>
+

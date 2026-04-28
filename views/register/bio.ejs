@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Describe yourself</title>
+    <link rel="stylesheet" href="/css/register-bio.css" />
+  </head>
+
+  <body>
+    <main class="page">
+      <section class="card">
+        <header class="top">
+          <button
+            type="button"
+            class="back-btn"
+            onclick="window.location.href='/api/users/register/profile-picture'"
+          >
+            ←
+          </button>
+
+          <img src="/images/twitter-x.svg" class="logo" alt="X Logo" />
+        </header>
+
+        <form action="/api/users/register/bio" method="POST">
+          <h1>Describe yourself</h1>
+
+          <p class="subtitle">What makes you special? Don’t think too hard, just have fun with it.</p>
+
+          <% if (error) { %>
+            <p class="error"><%= error %></p>
+          <% } %>
+
+          <div class="textarea-box">
+            <label for="bio">Bio</label>
+
+            <textarea
+              name="bio"
+              id="bio"
+              maxlength="160"
+              placeholder=""
+            ></textarea>
+
+            <span id="bioCount">0 / 160</span>
+          </div>
+
+          <div class="bottom">
+            <button type="submit" class="skip-btn">
+              Skip for now
+            </button>
+
+            <button type="submit" class="next-btn" id="nextBtn" disabled>
+              Next
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="/js/register-bio.js"></script>
+  </body>
+</html>
